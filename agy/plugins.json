@@ -1,0 +1,62 @@
+{
+  "plugins": [
+    {
+      "enabled": true,
+      "name": "agent-skills",
+      "repo": "https://github.com/addyosmani/agent-skills.git",
+      "type": "git"
+    },
+    {
+      "enabled": true,
+      "marketplace": "antigravity-plugins-partners",
+      "name": "figma",
+      "target": "figma@antigravity-plugins-partners",
+      "type": "marketplace"
+    },
+    {
+      "enabled": true,
+      "marketplace": "antigravity-plugins-official",
+      "name": "gdrive",
+      "target": "gdrive@antigravity-plugins-official",
+      "type": "marketplace"
+    },
+    {
+      "enabled": true,
+      "marketplace": "antigravity-plugins-official",
+      "name": "gemini-api",
+      "target": "gemini-api@antigravity-plugins-official",
+      "type": "marketplace"
+    },
+    {
+      "enabled": true,
+      "name": "graphify",
+      "overlay": true,
+      "repo": "https://github.com/Graphify-Labs/graphify.git",
+      "type": "git"
+    },
+    {
+      "enabled": true,
+      "name": "ponytail",
+      "repo": "https://github.com/DietrichGebert/ponytail.git",
+      "type": "git"
+    },
+    {
+      "enabled": true,
+      "name": "superpowers",
+      "repo": "https://github.com/obra/superpowers.git",
+      "type": "git"
+    },
+    {
+      "enabled": true,
+      "name": "ui-ux-pro-max",
+      "overlay": true,
+      "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
+      "type": "git"
+    },
+    {
+      "enabled": true,
+      "name": "swarm",
+      "type": "builtin"
+    }
+  ]
+}

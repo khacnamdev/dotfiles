@@ -1,0 +1,19 @@
+{
+  "agentMode": "accept-edits",
+  "agentViewOnStart": true,
+  "darkColorScheme": "terminal",
+  "editor": "vim",
+  "editorMode": "vim",
+  "lightColorScheme": "terminal",
+  "model": "Gemini Helium (High)",
+  "notifications": true,
+  "pickerGrouping": "grouped",
+  "seasonalThemesOptIn": "winter-2026",
+  "terminalTitle": [
+    "status",
+    "session",
+    "project"
+  ],
+  "toolPermission": "always-proceed",
+  "vimInsertFirst": true
+}
