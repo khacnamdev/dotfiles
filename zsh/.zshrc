@@ -132,13 +132,19 @@ alias au="/home/ubuntu/augment-vip/.venv/bin/augment-vip"
 alias au-clean="/home/ubuntu/augment-vip/augment-vip/.venv/bin/augment-vip clean"
 alias au-modify-ids="/home/ubuntu/augment-vip/augment-vip/.venv/bin/augment-vip modify-ids"
 alias au-all="/home/ubuntu/augment-vip/augment-vip/.venv/bin/augment-vip all "
+# Mở tab mới
+alias wt='wezterm cli spawn --cwd "$PWD" >/dev/null 2>&1 || (setsid wezterm start --cwd "$PWD" >/dev/null 2>&1 &)'
+# Chia pane sang phải
+alias wtr='wezterm cli split-pane --right --cwd "$PWD" >/dev/null 2>&1 || (setsid wezterm start --cwd "$PWD" >/dev/null 2>&1 &)'
+# Chia pane xuống dưới
+alias wtb='wezterm cli split-pane --bottom --cwd "$PWD" >/dev/null 2>&1 || (setsid wezterm start --cwd "$PWD" >/dev/null 2>&1 &)'
 
 alias run1='yarn start:rs'
 # alias run='npm run start:rs'
 # alias build='yarn build:rs'
 alias runbuild='npx serve -s build'
 alias runbuildhttpserver='npx serve -s build'
-alias run='sbt run'
+alias run='pnpm run dev --host'
 # sbt clean compile dist
 # unzip target/universal/ten-app-1.0.zip
 # cd ten-app-1.0
@@ -151,8 +157,11 @@ alias run='sbt run'
 # chmod +x bin/vtracking && \
 # bin/vtracking -Dhttp.port=4442
 
-alias build='sbt clean compile dist'
-alias runbuild='/home/namnk/vht_os/build-vtracking/deploy.sh'
+# alias build='sbt clean compile dist'
+# alias runbuild='/home/namnk/vht_os/build-vtracking/deploy.sh'
+# alias iconbuild='/home/namnk/vht_os/icon-vtracking/deploy.sh'
+alias build='pnpm build --mode production'
+alias runbuild='pnpm run preview'
 alias iconbuild='/home/namnk/vht_os/icon-vtracking/deploy.sh'
 
 alias swap='sudo swapoff -a && sudo swapon -a'
@@ -201,6 +210,7 @@ alias cm='cat ~/commands.md'
 # git config --global --list  
 
 #  vmware-hgfsclient
+#sudo fusermount -u /mnt/hgfs
 # sudo mount -t fuse.vmhgfs-fuse .host:/ /mnt/hgfs -o allow_other
 # ls /mnt/hgfs
 
@@ -239,6 +249,10 @@ alias ij='idea'
 # Added by Antigravity CLI installer
 export PATH="/home/namnk/.local/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
+#agy -c
+#agy conversations list --sort age --limit 50
+#agy --conversation <conver_id>
+#~/.gemini/antigravity-cli/
 
 #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
 export SDKMAN_DIR="$HOME/.sdkman"
@@ -256,3 +270,6 @@ esac
 ___MY_VMOPTIONS_SHELL_FILE="${HOME}/.jetbrains.vmoptions.sh"; if [ -f "${___MY_VMOPTIONS_SHELL_FILE}" ]; then . "${___MY_VMOPTIONS_SHELL_FILE}"; fi
 
 export HISTTIMEFORMAT="%Y-%m-%d %H:%M:%S "
+
+fpath=(~/.zsh/completions $fpath)
+autoload -U compinit && compinit
