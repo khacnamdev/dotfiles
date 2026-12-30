@@ -2,7 +2,8 @@ local wezterm = require("wezterm")
 local config = wezterm.config_builder()
 local io = require("io")
 local os = require("os")
-local brightness = 0.2
+local default_brightness = 0.2
+local brightness = default_brightness
 
 -- image setting
 local home = os.getenv("HOME")
@@ -34,7 +35,8 @@ config.window_background_image_hsb = {
 }
 
 -- default background
-local bg_image = home .. "/.config/wezterm/bg/sukuna-epic-jjk-anime-wallpaper-preview1.jpg"
+local default_bg_image = home .. "/.config/wezterm/bg/sukuna-epic-jjk-anime-wallpaper-preview.jpg"
+local bg_image = default_bg_image
 
 config.window_background_image = bg_image
 -- end image setting
@@ -59,7 +61,7 @@ config.window_padding = {
 
 config.color_scheme = "Tokyo Night"
 config.font = wezterm.font("Inconsolata Nerd Font Mono", { weight = "Medium", stretch = "Expanded" })
-config.font_size = 13
+config.font_size = 14
 
 -- config.window_decorations = "RESIZE"
 -- config.enable_tab_bar = false
@@ -82,15 +84,38 @@ config.keys = {
         key = "b",
         mods = "CTRL|SHIFT",
         action = wezterm.action_callback(function(window)
-            bg_image = pick_random_background(background_folder)
-            if bg_image then
+            local picked = pick_random_background(background_folder)
+            if picked then
+                bg_image = picked
                 window:set_config_overrides({
                     window_background_image = bg_image,
+                    window_background_image_hsb = {
+                        brightness = brightness,
+                        hue = 1.0,
+                        saturation = 0.8,
+                    },
                 })
                 wezterm.log_info("New bg:" .. bg_image)
             else
                 wezterm.log_error("Could not find bg image")
             end
+        end),
+    },
+    {
+        key = "d",
+        mods = "CTRL|SHIFT",
+        action = wezterm.action_callback(function(window)
+            bg_image = default_bg_image
+            brightness = default_brightness
+            window:set_config_overrides({
+                window_background_image = bg_image,
+                window_background_image_hsb = {
+                    brightness = brightness,
+                    hue = 1.0,
+                    saturation = 0.8,
+                },
+            })
+            wezterm.log_info("Reset to default bg:" .. bg_image)
         end),
     },
     {
