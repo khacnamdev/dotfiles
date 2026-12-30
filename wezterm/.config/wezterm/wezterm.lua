@@ -40,6 +40,14 @@ config.window_background_image = bg_image
 -- end image setting
 
 -- window setting
+local mux = wezterm.mux
+wezterm.on("gui-startup", function(cmd)
+    local _, _, window = mux.spawn_window(cmd or {})
+    local gui_window = window:gui_window()
+    gui_window:maximize()
+    gui_window:toggle_fullscreen()
+end)
+
 config.window_background_opacity = 1
 config.macos_window_background_blur = 85
 config.window_padding = {
@@ -51,11 +59,11 @@ config.window_padding = {
 
 config.color_scheme = "Tokyo Night"
 config.font = wezterm.font("Inconsolata Nerd Font Mono", { weight = "Medium", stretch = "Expanded" })
-config.font_size = 14
+config.font_size = 13
 
-config.window_decorations = "RESIZE"
-config.enable_tab_bar = false
-config.use_fancy_tab_bar = false
+-- config.window_decorations = "RESIZE"
+-- config.enable_tab_bar = false
+-- config.use_fancy_tab_bar = false
 
 config.window_frame = {
     -- border_left_width = "0.18cell",
